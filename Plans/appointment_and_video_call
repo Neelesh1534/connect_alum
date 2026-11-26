@@ -1,0 +1,69 @@
+# Appointment & Video Call System Analysis
+
+I have analyzed the codebase for the Appointment and Video Call features across both the frontend (`Appointments.jsx`, `AlumniAppointments.jsx`) and backend (`Appointment.js` schema, `studentController.js`, `alumniRoutes.js`).
+
+Here is a breakdown of how things currently work, what is broken or poorly designed, and how we should fix them.
+
+## Current Workflow
+
+1. **Booking:** Students select a mentor, pick a date/time, and attach a resume and passport photo (up to 5MB each). The frontend converts these files into **Base64 strings** and sends them to the backend, which saves them directly into MongoDB.
+2. **Approval:** Alumni see the pending request and can approve or reject it.
+3. **Video Call:** Upon approval, the backend automatically generates a Jitsi Meet URL (`https://meet.jit.si/connectalum-[id]`). Both users get a "Join Video Call" button that opens this link inside an `<iframe>` modal on the screen.
+
+---
+
+## 🚨 Critical Issues & Flaws
+
+> [!CAUTION]
+> **Base64 File Storage in MongoDB (Critical DB Threat)**
+> Currently, you are converting 5MB files to Base64 strings and saving them directly into the MongoDB document. Base64 increases file size by ~33%. MongoDB has a strict 16MB document limit. If a student uploads a 5MB PDF and a 5MB photo, the document will likely exceed the limit and crash the database query. Even if it doesn't, this will heavily bloat your database and slow down all appointment queries.
+
+> [!WARNING]
+> **No Timezone Management**
+> Appointments only save a generic `date` and a `time` string (e.g. "14:30"). If a student is in India and an Alumni is in the US, "14:30" means two entirely different things. This will lead to missed meetings.
+
+> [!WARNING]
+> **No Double-Booking Prevention**
+> There is no logic in the backend to check if an Alumni is already booked for that specific date and time. A student can book an alumni who is already busy.
+
+> [!NOTE]
+> **Missing Notifications**
+> While the Alumni receives an email when an appointment is booked, the Student receives **no notification** (no email, no in-app alert) when the Alumni approves or rejects the appointment.
+
+> [!NOTE]
+> **Basic Iframe for Jitsi**
+> You are using a raw `<iframe>` to load Jitsi. While it works for a quick MVP, it lacks control (you can't set the user's name automatically, and you can't detect when they leave the call to mark the appointment as "Completed").
+
+---
+
+## 🛠️ Proposed Fixes & Corrections
+
+To make this system production-ready, I propose we implement the following corrections:
+
+### 1. Fix File Uploads (Top Priority)
+Instead of Base64, we should implement a proper file upload system. We can use `multer` on the backend to upload files to a cloud service (like Cloudinary or AWS S3), or even just save them locally in a `/uploads` folder on the server, and only save the file URL/path in MongoDB.
+
+### 2. Timezone Standardization
+We should convert the chosen Date and Time into a single standardized ISO timestamp (UTC) in the backend. On the frontend, we will format it to display in the user's local timezone.
+
+### 3. Add Validation & Double-Booking Checks
+Before saving a new appointment, the backend should query existing approved appointments for that Alumni on the same date/time and block double-bookings. We also need to block booking dates in the past.
+
+### 4. Add In-App Notifications for Students
+Update `alumniRoutes.js` so that when an appointment is approved or rejected, a notification is created for the student via `createNotification()`.
+
+### 5. Improve Video Call Integration (Optional)
+Switch from a raw `<iframe>` to the `@jitsi/react-sdk`. This will allow us to pass the user's name directly into the meeting, handle camera/mic permissions better, and trigger a "Call Ended" event.
+
+---
+
+## User Review Required
+
+Please review the analysis above. I highly recommend we fix **Issue 1 (Base64 Uploads)** immediately as it is a ticking time bomb for your database. 
+
+**How would you like to proceed?**
+1. **Full Refactor:** Fix all the issues listed above (Multer for uploads, Timezones, Notifications, Double-booking).
+2. **Quick Fixes:** Just fix the file upload system and notifications for now.
+3. **Focus on Video Calls:** Upgrade the Jitsi integration to the official React SDK. 
+
+Let me know what you want to tackle first!

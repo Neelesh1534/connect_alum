@@ -1,0 +1,833 @@
+/* ==========================================================================
+   Connect-Alum Premium Features Section & 3D Rotating Ring Styling
+   Fully Responsive (Desktop, Tablet, Mobile & Small Screens)
+   ========================================================================== */
+
+.features-section {
+  position: relative;
+  width: 100%;
+  padding: 5rem 4% 3rem;
+  background: #faf7f2;
+  font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+  overflow: hidden;
+  transition: background-color 0.3s ease;
+}
+
+[data-theme='dark'] .features-section {
+  background: #090d16;
+}
+
+/* Ambient Background Glows */
+.features-ambient-glow {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  filter: blur(100px);
+  z-index: 0;
+}
+
+.glow-1 {
+  top: 5%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 750px;
+  height: 550px;
+  background: radial-gradient(circle, rgba(245, 158, 11, 0.12) 0%, rgba(217, 119, 6, 0.03) 60%, transparent 80%);
+}
+
+.glow-2 {
+  bottom: 5%;
+  right: 5%;
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, rgba(59, 130, 246, 0.08) 0%, transparent 70%);
+}
+
+[data-theme='dark'] .glow-1 {
+  background: radial-gradient(circle, rgba(245, 158, 11, 0.18) 0%, rgba(217, 119, 6, 0.05) 60%, transparent 80%);
+}
+
+.features-container {
+  max-width: 1320px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+  width: 100%;
+}
+
+/* ==========================================================================
+   Header Section
+   ========================================================================== */
+.features-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  max-width: 820px;
+  margin: 0 auto 2.5rem;
+  padding: 0 1rem;
+}
+
+.features-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.55rem 1.4rem;
+  border-radius: 9999px;
+  background: rgba(245, 158, 11, 0.12);
+  border: 1px solid rgba(245, 158, 11, 0.25);
+  font-size: 0.85rem;
+  font-weight: 750;
+  color: #d97706;
+  margin-bottom: 1.25rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  backdrop-filter: blur(8px);
+}
+
+[data-theme='dark'] .features-badge {
+  background: rgba(245, 158, 11, 0.15);
+  border-color: rgba(245, 158, 11, 0.35);
+  color: #fbbf24;
+}
+
+.badge-sparkle-icon {
+  color: #f59e0b;
+}
+
+.features-main-title {
+  font-size: clamp(1.85rem, 4.5vw, 3.2rem);
+  line-height: 1.18;
+  font-weight: 850;
+  color: #0b132a;
+  letter-spacing: -0.03em;
+  margin-bottom: 1rem;
+}
+
+[data-theme='dark'] .features-main-title {
+  color: #f8fafc;
+}
+
+.gradient-text-gold {
+  background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 50%, #d97706 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  display: inline-block;
+}
+
+.features-main-subtitle {
+  font-size: clamp(0.92rem, 2vw, 1.12rem);
+  line-height: 1.65;
+  color: #64748b;
+  font-weight: 450;
+  max-width: 680px;
+}
+
+[data-theme='dark'] .features-main-subtitle {
+  color: #94a3b8;
+}
+
+/* ==========================================================================
+   Interactive Category Filter Tabs
+   ========================================================================== */
+.features-tabs-wrapper {
+  margin-top: 2rem;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  padding: 0 0.5rem;
+}
+
+.features-tabs {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.4rem;
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: 100px;
+  box-shadow: 0 10px 30px -10px rgba(11, 19, 42, 0.06);
+  gap: 0.35rem;
+  max-width: 100%;
+}
+
+[data-theme='dark'] .features-tabs {
+  background: rgba(15, 23, 42, 0.85);
+  border-color: rgba(245, 158, 11, 0.15);
+  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.4);
+}
+
+.tab-btn {
+  padding: 0.65rem 1.4rem;
+  border-radius: 100px;
+  font-size: 0.9rem;
+  font-weight: 650;
+  color: #64748b;
+  background: transparent;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+[data-theme='dark'] .tab-btn {
+  color: #94a3b8;
+}
+
+.tab-btn:not(.active-tab) {
+  background: rgba(15, 23, 42, 0.02);
+}
+
+[data-theme='dark'] .tab-btn:not(.active-tab) {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.tab-btn:hover:not(.active-tab) {
+  color: #0b132a;
+  background: rgba(245, 158, 11, 0.08);
+  transform: translateY(-1px);
+}
+
+[data-theme='dark'] .tab-btn:hover:not(.active-tab) {
+  color: #ffffff;
+  background: rgba(245, 158, 11, 0.15);
+}
+
+.active-tab {
+  background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%) !important;
+  color: #ffffff !important;
+  font-weight: 750 !important;
+  box-shadow: 0 4px 18px rgba(217, 119, 6, 0.35);
+  border: 1px solid transparent;
+}
+
+/* ==========================================================================
+   3D INFINITE ROTATING CARD RING (SINGLE-AXIS)
+   ========================================================================== */
+.ring-interactive-area {
+  position: relative;
+  width: 100%;
+  height: 520px;
+  margin: 1rem auto 0;
+  cursor: grab;
+  user-select: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  touch-action: pan-y;
+  overflow: visible;
+}
+
+.ring-interactive-area:active {
+  cursor: grabbing;
+}
+
+/* Viewport with 3D perspective */
+.ring-stage-viewport {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 1600px;
+  perspective-origin: 50% 48%;
+  overflow: visible;
+}
+
+/* Ambient 3D stage floor */
+.ring-stage-floor {
+  position: absolute;
+  bottom: 0px;
+  width: 650px;
+  height: 260px;
+  pointer-events: none;
+  transform: rotateX(75deg);
+  transform-style: preserve-3d;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.floor-glow {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(245, 158, 11, 0.18) 0%, rgba(217, 119, 6, 0.05) 50%, transparent 75%);
+  filter: blur(28px);
+}
+
+.floor-rings {
+  position: absolute;
+  width: 90%;
+  height: 90%;
+  border-radius: 50%;
+  border: 2px dashed rgba(245, 158, 11, 0.25);
+  box-shadow: 0 0 25px rgba(245, 158, 11, 0.15);
+}
+
+/* 3D Cylinder Container */
+.ring-cylinder {
+  position: relative;
+  width: 350px;
+  height: 400px;
+  transform-style: preserve-3d;
+  will-change: transform;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ring-cylinder.is-dragging {
+  transition: none !important;
+}
+
+/* Ring Card Wrapper */
+.ring-card-wrapper {
+  position: absolute;
+  width: 350px;
+  height: 400px;
+  top: 0;
+  left: 0;
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transition: opacity 0.35s ease, filter 0.35s ease, transform 0.1s linear;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ring-card-wrapper.is-back {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+.ring-card-wrapper.is-filtered-out {
+  pointer-events: none;
+  filter: grayscale(0.8) blur(2px);
+}
+
+.ring-card-inner {
+  width: 100%;
+  height: 100%;
+  padding: 2.2rem;
+  border-radius: 32px;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1.5px solid rgba(226, 232, 240, 0.9);
+  box-shadow: 0 16px 36px -8px rgba(11, 19, 42, 0.08), 0 4px 16px rgba(0, 0, 0, 0.02);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  overflow: hidden;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+[data-theme='dark'] .ring-card-inner {
+  background: rgba(15, 23, 42, 0.92);
+  border-color: rgba(255, 255, 255, 0.08);
+  box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.5);
+}
+
+/* Front facing card highlight */
+.ring-card-wrapper.is-front .ring-card-inner {
+  border-color: rgba(245, 158, 11, 0.45);
+  box-shadow: 0 24px 50px -10px rgba(245, 158, 11, 0.22), 0 8px 24px rgba(0, 0, 0, 0.06);
+  transform: translateY(-6px);
+}
+
+[data-theme='dark'] .ring-card-wrapper.is-front .ring-card-inner {
+  border-color: rgba(245, 158, 11, 0.6);
+  box-shadow: 0 24px 50px -10px rgba(245, 158, 11, 0.35), 0 8px 24px rgba(0, 0, 0, 0.6);
+}
+
+.card-front-halo {
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle at 50% 20%, rgba(245, 158, 11, 0.08) 0%, transparent 60%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ==========================================================================
+   Card Interior Design & Elements
+   ========================================================================== */
+.card-top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.25rem;
+  position: relative;
+  z-index: 1;
+}
+
+.icon-wrapper {
+  position: relative;
+  display: flex;
+}
+
+.dot-pattern {
+  position: absolute;
+  left: 45px;
+  top: -10px;
+  width: 32px;
+  height: 32px;
+  background-image: radial-gradient(rgba(0, 0, 0, 0.12) 2px, transparent 2px);
+  background-size: 8px 8px;
+  z-index: 0;
+}
+
+[data-theme='dark'] .dot-pattern {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.15) 2px, transparent 2px);
+}
+
+.feature-icon-box {
+  width: 56px;
+  height: 56px;
+  border-radius: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  background: var(--theme-bg, #fffbeb);
+  color: var(--theme-color, #d97706);
+  border: none;
+  box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.8), 0 8px 16px -4px var(--theme-color, rgba(245, 158, 11, 0.2));
+  transition: all 0.3s ease;
+  z-index: 1;
+  position: relative;
+}
+
+.card-badge {
+  padding: 0.4rem 1rem;
+  border-radius: 9999px;
+  background: var(--theme-bg, #f8fafc);
+  color: var(--theme-color, #475569);
+  border: none;
+  font-size: 0.75rem;
+  font-weight: 750;
+  letter-spacing: 0.02em;
+}
+
+.feature-card-title {
+  font-size: 1.35rem;
+  font-weight: 850;
+  color: #0b132a;
+  margin-bottom: 0.85rem;
+  line-height: 1.3;
+  position: relative;
+  z-index: 1;
+}
+
+[data-theme='dark'] .feature-card-title {
+  color: #f8fafc;
+}
+
+.feature-card-desc {
+  font-size: 0.96rem;
+  line-height: 1.65;
+  color: #475569;
+  margin-bottom: 1.5rem;
+  flex: 1;
+  position: relative;
+  z-index: 1;
+}
+
+[data-theme='dark'] .feature-card-desc {
+  color: #94a3b8;
+}
+
+.card-footer {
+  padding-top: 1.25rem;
+  border-top: 1px solid rgba(15, 23, 42, 0.06);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  z-index: 1;
+}
+
+[data-theme='dark'] .card-footer {
+  border-top-color: rgba(255, 255, 255, 0.08);
+}
+
+.learn-more-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: var(--theme-color, #d97706);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.link-arrow-circle {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--theme-bg, #fffbeb);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--theme-color, #d97706);
+  transition: transform 0.3s ease;
+}
+
+.link-arrow {
+  font-size: 0.85rem;
+}
+
+/* ==========================================================================
+   Card Theme Color Variations
+   ========================================================================== */
+.theme-orange {
+  --theme-color: #f97316;
+  --theme-bg: #fff7ed;
+}
+
+[data-theme='dark'] .theme-orange {
+  --theme-color: #fb923c;
+  --theme-bg: rgba(249, 115, 22, 0.15);
+}
+
+.theme-purple {
+  --theme-color: #a855f7;
+  --theme-bg: #faf5ff;
+}
+
+[data-theme='dark'] .theme-purple {
+  --theme-color: #c084fc;
+  --theme-bg: rgba(168, 85, 247, 0.15);
+}
+
+.theme-green {
+  --theme-color: #16a34a;
+  --theme-bg: #f0fdf4;
+}
+
+[data-theme='dark'] .theme-green {
+  --theme-color: #4ade80;
+  --theme-bg: rgba(34, 197, 94, 0.15);
+}
+
+.theme-blue {
+  --theme-color: #2563eb;
+  --theme-bg: #eff6ff;
+}
+
+[data-theme='dark'] .theme-blue {
+  --theme-color: #60a5fa;
+  --theme-bg: rgba(59, 130, 246, 0.15);
+}
+
+.theme-pink {
+  --theme-color: #db2777;
+  --theme-bg: #fdf2f8;
+}
+
+[data-theme='dark'] .theme-pink {
+  --theme-color: #f472b6;
+  --theme-bg: rgba(236, 72, 153, 0.15);
+}
+
+.theme-amber {
+  --theme-color: #d97706;
+  --theme-bg: #fffbeb;
+}
+
+[data-theme='dark'] .theme-amber {
+  --theme-color: #fbbf24;
+  --theme-bg: rgba(245, 158, 11, 0.15);
+}
+
+/* ==========================================================================
+   Responsive Adaptations
+   ========================================================================== */
+/* Tablets (768px - 1024px) */
+@media (max-width: 1024px) {
+  .features-section {
+    padding: 4.5rem 3% 2.5rem;
+  }
+
+  .ring-interactive-area {
+    height: 480px;
+  }
+
+  .ring-stage-viewport {
+    perspective: 1400px;
+  }
+
+  .ring-cylinder {
+    width: 310px;
+    height: 380px;
+  }
+
+  .ring-card-wrapper {
+    width: 310px;
+    height: 380px;
+  }
+
+  .ring-card-inner {
+    padding: 1.8rem;
+    border-radius: 28px;
+  }
+
+  .feature-card-title {
+    font-size: 1.25rem;
+  }
+
+  .feature-card-desc {
+    font-size: 0.92rem;
+  }
+}
+
+/* Standard Mobile Phones (480px - 768px) */
+@media (max-width: 768px) {
+  .features-section {
+    padding: 3.5rem 1rem 2rem;
+  }
+
+  .features-header {
+    margin-bottom: 2.25rem;
+    padding: 0 0.5rem;
+  }
+
+  .features-badge {
+    padding: 0.45rem 1.1rem;
+    font-size: 0.78rem;
+    margin-bottom: 1rem;
+  }
+
+  .features-tabs-wrapper {
+    margin-top: 1.25rem;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    padding: 0 0.5rem;
+  }
+
+  .features-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.25rem;
+    max-width: 330px;
+    border-radius: 100px;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(15, 23, 42, 0.08);
+    box-shadow: 0 4px 14px rgba(11, 19, 42, 0.04);
+  }
+
+  .tab-btn {
+    padding: 0.35rem 0.68rem;
+    font-size: 0.72rem;
+    font-weight: 700;
+    border-radius: 100px;
+    line-height: 1.2;
+    white-space: nowrap;
+    flex: 0 0 auto;
+  }
+
+  .ring-interactive-area {
+    height: 440px;
+    margin-top: 3rem;
+  }
+
+  .ring-stage-viewport {
+    perspective: 1100px;
+  }
+
+  .ring-stage-floor {
+    width: 480px;
+    height: 190px;
+  }
+
+  .ring-cylinder {
+    width: 270px;
+    height: 350px;
+  }
+
+  .ring-card-wrapper {
+    width: 270px;
+    height: 350px;
+  }
+
+  .ring-card-inner {
+    padding: 1.4rem 1.2rem;
+    border-radius: 24px;
+  }
+
+  .feature-icon-box {
+    width: 46px;
+    height: 46px;
+    border-radius: 14px;
+    font-size: 1.25rem;
+  }
+
+  .dot-pattern {
+    left: 38px;
+    width: 24px;
+    height: 24px;
+  }
+
+  .card-badge {
+    padding: 0.35rem 0.85rem;
+    font-size: 0.7rem;
+  }
+
+  .feature-card-title {
+    font-size: 1.15rem;
+    margin-bottom: 0.6rem;
+  }
+
+  .feature-card-desc {
+    font-size: 0.86rem;
+    line-height: 1.55;
+    margin-bottom: 1rem;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .card-footer {
+    padding-top: 0.9rem;
+  }
+
+  .learn-more-link {
+    font-size: 0.88rem;
+  }
+
+  .link-arrow-circle {
+    width: 28px;
+    height: 28px;
+  }
+
+  .link-arrow {
+    font-size: 0.75rem;
+  }
+}
+
+/* Small Phones (< 480px, e.g. iPhone SE / Mini / Galaxy) */
+@media (max-width: 480px) {
+  .features-section {
+    padding: 2.75rem 0.5rem 1.5rem;
+  }
+
+  .features-header {
+    margin-bottom: 2rem;
+  }
+
+  .features-tabs-wrapper {
+    margin-top: 1rem;
+    padding: 0 0.25rem;
+  }
+
+  .features-tabs {
+    gap: 0.2rem;
+    padding: 0.2rem;
+    max-width: 300px;
+  }
+
+  .tab-btn {
+    padding: 0.28rem 0.55rem;
+    font-size: 0.68rem;
+    border-radius: 100px;
+  }
+
+  .ring-interactive-area {
+    height: 380px;
+    margin-top: 2.25rem;
+  }
+
+  .ring-stage-viewport {
+    perspective: 900px;
+  }
+
+  .ring-stage-floor {
+    width: 320px;
+    height: 140px;
+  }
+
+  .ring-cylinder {
+    width: 235px;
+    height: 310px;
+  }
+
+  .ring-card-wrapper {
+    width: 235px;
+    height: 310px;
+  }
+
+  .ring-card-inner {
+    padding: 1.1rem 0.95rem;
+    border-radius: 20px;
+  }
+
+  .card-top-bar {
+    margin-bottom: 0.85rem;
+  }
+
+  .feature-icon-box {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    font-size: 1.1rem;
+  }
+
+  .dot-pattern {
+    display: none;
+  }
+
+  .card-badge {
+    padding: 0.3rem 0.75rem;
+    font-size: 0.68rem;
+  }
+
+  .feature-card-title {
+    font-size: 1.05rem;
+    margin-bottom: 0.45rem;
+  }
+
+  .feature-card-desc {
+    font-size: 0.8rem;
+    line-height: 1.45;
+    margin-bottom: 0.75rem;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .card-footer {
+    padding-top: 0.75rem;
+  }
+
+  .learn-more-link {
+    font-size: 0.82rem;
+  }
+
+  .link-arrow-circle {
+    width: 24px;
+    height: 24px;
+  }
+
+  .link-arrow {
+    font-size: 0.7rem;
+  }
+}
